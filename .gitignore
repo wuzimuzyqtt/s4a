@@ -1,0 +1,8 @@
+data/*.parquet
+data/backtest_results/
+models/artifacts/*.joblib
+models/artifacts/feature_list.txt
+__pycache__/
+*.pyc
+.venv/
+venv/

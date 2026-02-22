@@ -1,0 +1,47 @@
+# Quant model: default config (symbols, target, factors, model, backtest, paths)
+
+# Symbols: list or path to symbols.yaml
+symbols:
+  - AAPL
+  - MSFT
+  - GOOGL
+
+# Target variable
+target:
+  type: binary          # forward_return | binary
+  forward_days: 5
+  threshold: 0.02        # 2% for binary
+
+# Data paths (relative to project root)
+paths:
+  data_dir: data
+  prices: data/prices.parquet
+  fundamentals: data/fundamentals.parquet
+  news: data/news.parquet
+  targets: data/targets.parquet
+  factors: data/factors.parquet
+  backtest_results: data/backtest_results
+
+# Factor switches (used by registry)
+factors:
+  momentum: true
+  fundamentals: false
+  news: true
+
+# Model
+model:
+  train_test_split: 0.2   # last fraction as test
+  model_type: sklearn     # sklearn | xgb | lgbm
+
+# Backtest
+backtest:
+  start_date: null       # null = use data start
+  end_date: null         # null = use data end
+  cost_bps: 10
+  initial_capital: 1_000_000
+
+# API keys (use env in production)
+alpaca_key_id_env: ALPACA_KEY_ID
+alpaca_secret_key_env: ALPACA_SECRET_KEY
+finnhub_api_key_env: FINNHUB_API_KEY
+years_back: 3

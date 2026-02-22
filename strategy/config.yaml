@@ -1,0 +1,5 @@
+# Strategy parameters
+long_threshold: 0.6   # predict prob >= this -> long
+short_threshold: 0.4  # predict prob <= this -> short (optional)
+position_size: 1.0    # max weight per name
+min_liquidity: 0      # optional filter

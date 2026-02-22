@@ -1,0 +1,5 @@
+# Optional: symbol list (can be referenced from default.yaml)
+symbols:
+  - AAPL
+  - MSFT
+  - GOOGL
